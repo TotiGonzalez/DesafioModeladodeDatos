@@ -1,0 +1,27 @@
+Ejercicio 1)
+
+La primera solución es que se emplee un precio por venta (tipo Double) ya que esté permitirá ser ajerno al precio de cada producto fijado.
+Si llegasen a ocurrir rebajas, se verá reflejado en el precio de venta y no en el precio del producto.
+
+La consulta deberá involucrar al precio por venta y no al precio del producto:
+ SELECT
+  MONTH(v.fecha_hora) AS mes,
+  YEAR(v.fecha_hora) AS anio,
+  SUM(iv.precio_venta * iv.unidades_vendidas) AS total_x_mes
+FROM venta v
+INNER JOIN item_venta iv ON iv.venta_id = v.id
+INNER JOIN producto p ON p.id = iv.producto_id
+GROUP BY mes, anio;
+
+
+Ejercicio 2)
+Parte 1 - ¿Cómo solucionar el problema de que se caiga el servicio por falta de memoria?
+La simple solución es que al calcularlo cada 5', se utilice como base un cálculo anterior.
+Lo que se debe hacer es sumar solo el incremento de las partidas nuevas.
+
+Se debe agregar clases en las tablas para que se guarde el último cálculo realizado.
+jugador -> cant_victorias
+clan -> cant_trofeos
+carta -> partidas_jugadas & cant_victorias
+modo de juego -> cant_partidas
+
